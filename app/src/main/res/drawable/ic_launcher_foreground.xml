@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Neon Glow Layer -->
+    <path
+        android:pathData="M54,30 L75,55 L54,80 L33,55 Z"
+        android:fillColor="#3300E5FF" />
+    <!-- Bird Body (Geometric) -->
+    <path
+        android:pathData="M54,35 L70,55 L54,75 L38,55 Z"
+        android:fillColor="#00E5FF" />
+    <!-- Wings -->
+    <path
+        android:pathData="M38,55 L20,45 L38,50 Z"
+        android:fillColor="#00B0FF" />
+    <path
+        android:pathData="M70,55 L88,45 L70,50 Z"
+        android:fillColor="#00B0FF" />
+    <!-- Eye -->
+    <path
+        android:pathData="M52,48 A2,2 0 1,1 56,48 A2,2 0 1,1 52,48"
+        android:fillColor="#FFFFFF" />
+</vector>

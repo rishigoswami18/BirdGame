@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.BirdGame" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="colorPrimary">#1A237E</item>
+        <item name="colorPrimaryDark">#0D1642</item>
+        <item name="colorAccent">#FFD700</item>
+        <item name="android:statusBarColor">#001A237E</item>
+        <item name="android:navigationBarColor">#001A237E</item>
+    </style>
+
+    <style name="Theme.BirdGame" parent="Base.Theme.BirdGame" />
+</resources>

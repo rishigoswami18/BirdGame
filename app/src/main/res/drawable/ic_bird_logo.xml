@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer Glow (Simulated) -->
+    <path
+        android:fillColor="#00E5FF"
+        android:fillAlpha="0.1"
+        android:pathData="M50,10 L90,45 L75,85 L25,85 L10,45 Z" />
+
+    <!-- Main Body Frame -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M50,15 L85,45 L70,80 L30,80 L15,45 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="2" />
+
+    <!-- Cyber Pterodactyl Geometric Head -->
+    <path
+        android:fillColor="#1A1A24"
+        android:pathData="M50,30 L75,15 L85,25 L65,45 L50,40 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Snout / Beak -->
+    <path
+        android:fillColor="#1A1A24"
+        android:pathData="M75,25 L95,20 L80,35 Z"
+        android:strokeColor="#FF4081"
+        android:strokeWidth="1" />
+
+    <!-- Glowing Eye -->
+    <path
+        android:fillColor="#FF4081"
+        android:pathData="M72,25 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+
+    <!-- Wing Geometry Left -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M35,45 L5,35 L20,65 L40,55 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Wing Geometry Right -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M65,45 L95,35 L80,65 L60,55 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Tail Core -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M45,80 L50,95 L55,80 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1" />
+
+</vector>
