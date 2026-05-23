@@ -3,8 +3,6 @@ package com.hrishigiri.skyrush.arcade
 import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -26,6 +24,12 @@ class GameActivity : AppCompatActivity() {
         gameSurface = GameSurfaceView(this)
         setContentView(gameSurface)
 
+        gameSurface.onRequestLobby = {
+            startActivity(Intent(this, SplashActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            finish()
+        }
+
         gameSurface.onGameOver = { score, coins, highScore, isNewBest, chain ->
             val intent = Intent(this, GameOverActivity::class.java).apply {
                 putExtra("score", score)
@@ -42,5 +46,6 @@ class GameActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
+        gameSurface.pauseForFocusLoss()
     }
 }

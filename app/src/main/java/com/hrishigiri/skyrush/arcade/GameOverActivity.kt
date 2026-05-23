@@ -65,7 +65,7 @@ class GameOverActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnHome).setOnClickListener {
-            startActivity(Intent(this, GameActivity::class.java))
+            startActivity(Intent(this, SplashActivity::class.java))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
             finish()
         }
@@ -99,7 +99,7 @@ class GameOverActivity : AppCompatActivity() {
 
     @Deprecated("Use OnBackPressedCallback")
     override fun onBackPressed() {
-        startActivity(Intent(this, GameActivity::class.java))
+        startActivity(Intent(this, SplashActivity::class.java))
         finish()
     }
 

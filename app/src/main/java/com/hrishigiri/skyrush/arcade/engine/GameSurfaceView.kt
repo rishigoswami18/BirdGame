@@ -44,6 +44,7 @@ class GameSurfaceView @JvmOverloads constructor(
 ) : SurfaceView(context, attrs), SurfaceHolder.Callback {
 
     var onGameOver: ((score: Int, coins: Int, highScore: Int, isNewBest: Boolean, chain: Int) -> Unit)? = null
+    var onRequestLobby: (() -> Unit)? = null
 
     private var gameThread: GameThread? = null
     private var gameState = GameState.READY
@@ -207,6 +208,12 @@ class GameSurfaceView @JvmOverloads constructor(
         runDescriptor = "Find your rhythm"
         nearMissCount = 0
         gameStartTime = 0L
+    }
+
+    fun pauseForFocusLoss() {
+        if (gameState == GameState.PLAYING) {
+            gameState = GameState.PAUSED
+        }
     }
 
     fun update() {
@@ -453,6 +460,8 @@ class GameSurfaceView @JvmOverloads constructor(
                 if (hs > 0) {
                     canvas.drawText("Best Score: $hs", screenW / 2f, screenH * 0.45f, highScorePaint)
                 }
+
+                drawReadyInfo(canvas)
                 
                 drawHamburger()
                 
@@ -523,10 +532,11 @@ class GameSurfaceView @JvmOverloads constructor(
                     canvas.drawText(text, screenW / 2f, y + 65f, textPaint)
                 }
                 
-                drawBtn("RESUME", screenH * 0.4f)
-                drawBtn("NEW GAME", screenH * 0.55f)
-                drawBtn("SOUND: " + if(prefsManager.soundEnabled) "ON" else "OFF", screenH * 0.7f)
-                drawBtn("MODE: " + prefsManager.selectedMode.name, screenH * 0.85f)
+                drawBtn("RESUME", screenH * 0.26f)
+                drawBtn("NEW GAME", screenH * 0.38f)
+                drawBtn("SOUND: " + if(prefsManager.soundEnabled) "ON" else "OFF", screenH * 0.50f)
+                drawBtn("VIBRATION: " + if(prefsManager.vibrationEnabled) "ON" else "OFF", screenH * 0.62f)
+                drawBtn("LOBBY", screenH * 0.74f)
             }
         }
 
@@ -566,6 +576,35 @@ class GameSurfaceView @JvmOverloads constructor(
             canvas.drawText(status, screenW - 40f, top + 28f, textPaint)
             top += 52f
         }
+    }
+
+    private fun drawReadyInfo(canvas: Canvas) {
+        val panelRect = RectF(screenW * 0.12f, screenH * 0.54f, screenW * 0.88f, screenH * 0.78f)
+        val panelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x72101822 }
+        val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0x6600E5FF
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+        }
+        val headingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = 30f
+            textAlign = Paint.Align.CENTER
+            typeface = Typeface.create(Typeface.DEFAULT_BOLD, Typeface.BOLD)
+        }
+        val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0xCCFFFFFF.toInt()
+            textSize = 22f
+            textAlign = Paint.Align.CENTER
+        }
+
+        canvas.drawRoundRect(panelRect, 28f, 28f, panelPaint)
+        canvas.drawRoundRect(panelRect, 28f, 28f, strokePaint)
+        canvas.drawText("Quick briefing", screenW / 2f, panelRect.top + 44f, headingPaint)
+        canvas.drawText("Tap anywhere to flap through gaps and keep the combo alive.", screenW / 2f, panelRect.top + 84f, bodyPaint)
+        canvas.drawText("Coins spike score, power-ups buy breathing room.", screenW / 2f, panelRect.top + 120f, bodyPaint)
+        canvas.drawText("Pause from the top-right whenever you need to reset.", screenW / 2f, panelRect.top + 156f, bodyPaint)
+        canvas.drawText("Best combo ${prefsManager.bestChain}x | Bank ${prefsManager.totalCoins}", screenW / 2f, panelRect.top + 194f, highScorePaint)
     }
 
     private fun drawMilestoneBanner(canvas: Canvas) {
@@ -751,10 +790,11 @@ class GameSurfaceView @JvmOverloads constructor(
                     vibrate(10)
                 }
                 GameState.PAUSED -> {
-                    val btnResume = RectF(screenW * 0.2f, screenH * 0.4f, screenW * 0.8f, screenH * 0.4f + 100f)
-                    val btnNewGame = RectF(screenW * 0.2f, screenH * 0.55f, screenW * 0.8f, screenH * 0.55f + 100f)
-                    val btnSound = RectF(screenW * 0.2f, screenH * 0.7f, screenW * 0.8f, screenH * 0.7f + 100f)
-                    val btnMode = RectF(screenW * 0.2f, screenH * 0.85f, screenW * 0.8f, screenH * 0.85f + 100f)
+                    val btnResume = RectF(screenW * 0.2f, screenH * 0.26f, screenW * 0.8f, screenH * 0.26f + 100f)
+                    val btnNewGame = RectF(screenW * 0.2f, screenH * 0.38f, screenW * 0.8f, screenH * 0.38f + 100f)
+                    val btnSound = RectF(screenW * 0.2f, screenH * 0.50f, screenW * 0.8f, screenH * 0.50f + 100f)
+                    val btnVibration = RectF(screenW * 0.2f, screenH * 0.62f, screenW * 0.8f, screenH * 0.62f + 100f)
+                    val btnLobby = RectF(screenW * 0.2f, screenH * 0.74f, screenW * 0.8f, screenH * 0.74f + 100f)
                     
                     if (btnResume.contains(event.x, event.y)) {
                         gameState = GameState.PLAYING
@@ -767,13 +807,11 @@ class GameSurfaceView @JvmOverloads constructor(
                         prefsManager.soundEnabled = !prefsManager.soundEnabled
                         soundManager.enabled = prefsManager.soundEnabled
                         soundManager.playScoreSound()
-                    } else if (btnMode.contains(event.x, event.y)) {
-                        prefsManager.selectedMode = when (prefsManager.selectedMode) {
-                            PrefsManager.GameMode.EASY -> PrefsManager.GameMode.MEDIUM
-                            PrefsManager.GameMode.MEDIUM -> PrefsManager.GameMode.HARD
-                            PrefsManager.GameMode.HARD -> PrefsManager.GameMode.EASY
-                        }
+                    } else if (btnVibration.contains(event.x, event.y)) {
+                        prefsManager.vibrationEnabled = !prefsManager.vibrationEnabled
                         soundManager.playScoreSound()
+                    } else if (btnLobby.contains(event.x, event.y)) {
+                        onRequestLobby?.invoke()
                     }
                 }
                 else -> Unit
